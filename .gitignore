@@ -1,0 +1,27 @@
+# ── Secrets ───────────────────────────────────────────────────────────────
+.env
+*.env.local
+
+# ── Backend (ASP.NET Core) ────────────────────────────────────────────────
+backend/bin/
+backend/obj/
+backend/logs/
+backend/.vs/
+backend/.vscode/
+backend/*.user
+backend/appsettings.Production.json
+backend/wwwroot/uploads/
+
+# ── Frontend (Node / Vite) ────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo

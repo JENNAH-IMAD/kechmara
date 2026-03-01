@@ -1,0 +1,7 @@
+export { AdminDashboard }   from './AdminDashboard'
+export { AdminProducts }    from './AdminProducts'
+export { AdminOrders }      from './AdminOrders'
+export { AdminUsers }       from './AdminUsers'
+export { AdminInventory }   from './AdminInventory'
+export { AdminCategories }  from './AdminCategories'
+export { AdminCoupons }     from './AdminCoupons'

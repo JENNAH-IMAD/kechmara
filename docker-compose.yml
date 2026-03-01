@@ -1,0 +1,87 @@
+# ── Kechmara — Docker Compose (all services) ──────────────────────────────
+# Usage:
+#   docker-compose up --build -d   # first launch (builds images)
+#   docker-compose up -d           # subsequent launches
+#   docker-compose logs -f         # tail logs
+#   docker-compose down            # stop (keeps data volumes)
+#   docker-compose down -v         # stop + delete all data (reset DB)
+#
+# Prerequisites: copy .env.example → .env and fill in your secrets.
+
+services:
+
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: kechmara_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       kechmara_db
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kechmara_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── ASP.NET Core API ───────────────────────────────────────────────────────
+  api:
+    image: bluekayn11/kechmara-api:latest    
+    build:
+      context: backend
+      dockerfile: Dockerfile
+    container_name: kechmara_api
+    restart: unless-stopped
+    ports:
+      - "5050:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+      # Database — uses internal Docker hostname "postgres"
+      ConnectionStrings__DefaultConnection: >-
+        Host=postgres;Port=5432;Database=kechmara_db;
+        Username=postgres;Password=${POSTGRES_PASSWORD}
+      # JWT
+      Jwt__Key:           ${JWT_KEY}
+      Jwt__Issuer:        "Kechmara.API"
+      Jwt__Audience:      "Kechmara.Client"
+      Jwt__ExpiryMinutes: "60"
+      # Stripe (optional — leave placeholder if unused)
+      Stripe__SecretKey: ${STRIPE_SECRET_KEY}
+      # CORS — allow requests coming through the Nginx frontend container
+      Cors__AllowedOrigins__0: "http://localhost:3000"
+      Cors__AllowedOrigins__1: "http://frontend"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - api_logs:/app/logs
+      # Product images uploaded at runtime are persisted here
+      - api_uploads:/app/wwwroot/uploads
+
+  # ── React Frontend (Nginx) ─────────────────────────────────────────────────
+  frontend:
+    image: bluekayn11/kechmara-frontend:latest
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+      args:
+        # Relative /api path works because Nginx proxies /api/* → api:8080
+        VITE_API_URL: /api
+    container_name: kechmara_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+# ── Named volumes ──────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+  api_logs:
+  api_uploads:
