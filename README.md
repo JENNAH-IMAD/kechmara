@@ -1,115 +1,58 @@
 <div align="center">
-  <h1>KECHMARA</h1>
-  <p>Plateforme e-commerce full-stack — vêtements & accessoires</p>
 
-  <p>
-    <img src="https://img.shields.io/badge/ASP.NET_Core-8.0-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
-    <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" />
-    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-    <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-    <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
-  </p>
+# KECHMARA
+
+**Boutique en ligne full-stack de vêtements et accessoires, avec panier, commandes, codes promo et espace d’administration**
+
+[![Site en ligne](https://img.shields.io/badge/demo-kechmara.vercel.app-000?style=for-the-badge&logo=vercel&logoColor=white)](https://kechmara.vercel.app/)
+
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-8-512BD4?logo=dotnet&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF_Core-8-512BD4?logo=dotnet&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+<br>
+
+<img src="docs/screenshots/accueil.jpg" alt="Page d’accueil de la boutique Kechmara" width="100%">
+
 </div>
+
+---
+
+## Sommaire
+
+- [Présentation](#présentation)
+- [Aperçu](#aperçu)
+- [Fonctionnalités](#fonctionnalités)
+- [Stack technique](#stack-technique)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [API](#api)
+- [Structure du projet](#structure-du-projet)
+- [Auteur](#auteur)
 
 ---
 
 ## Présentation
 
-Kechmara est une boutique en ligne complète permettant la vente de vêtements et accessoires. Le projet couvre la totalité du parcours : de la navigation produit jusqu'à la gestion des commandes, en passant par l'authentification, le panier, les coupons et un tableau de bord administrateur.
-
-**Côté client :** navigation par catégories, filtres avancés, panier invité/connecté, commande sans compte, suivi de commande, mode sombre/clair.
-
-**Côté admin :** dashboard avec graphiques, gestion produits/commandes/utilisateurs/coupons, alertes stock faible, upload d'images.
+Kechmara couvre tout le parcours d’une boutique de mode : navigation par catégories, fiche produit, panier invité ou connecté, commande avec ou sans compte, suivi de commande et tableau de bord administrateur. Les prix sont affichés en dirhams (MAD).
 
 ---
 
-## Stack technique
+## Aperçu
 
-| | Technologies |
-|---|---|
-| **Backend** | ASP.NET Core 8 · Entity Framework Core 8 · PostgreSQL · JWT · Serilog · BCrypt · Swagger |
-| **Frontend** | React 18 · TypeScript · Vite · Zustand · TanStack Query · Framer Motion · Tailwind CSS |
-| **Infrastructure** | Docker · Docker Compose · Nginx |
+L’accueil provient du site en ligne. Les autres captures ont été prises sur une instance locale avec les données de démonstration : les photos des produits, hébergées sur Unsplash, n’étaient pas accessibles depuis l’environnement de capture et sont remplacées par des fonds neutres.
 
----
-
-## Prérequis
-
-**Avec Docker** *(recommandé)* — [Docker Desktop](https://www.docker.com/products/docker-desktop/) uniquement.
-
-**Sans Docker** — .NET 8 SDK · Node.js 20+ · PostgreSQL 14+
-
----
-
-## Installation
-
-### Docker
-
-```bash
-git clone <repo-url>
-cd kechmara
-cp .env.example .env
-docker-compose up --build -d
-```
-
-La base de données est créée et les données initiales sont insérées automatiquement au premier démarrage.
-
-| Service | URL |
-|---------|-----|
-| Application | http://localhost:3000 |
-| API / Swagger | http://localhost:5050/swagger |
-| PostgreSQL | localhost:5432 |
-
-### Manuel
-
-```bash
-# Backend
-cd backend
-dotnet ef database update
-dotnet run
-# → http://localhost:5050
-
-# Frontend (autre terminal)
-cd frontend
-npm install
-npm run dev
-# → http://localhost:5173
-```
-
----
-
-## Configuration
-
-### Variables Docker — fichier `.env`
-
-```env
-POSTGRES_PASSWORD=votre_mot_de_passe
-JWT_KEY=votre_cle_secrete_minimum_32_caracteres
-STRIPE_SECRET_KEY=sk_test_...
-```
-
-### Variables backend — `appsettings.Development.json`
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Database=kechmara_db;Username=postgres;Password=..."
-  },
-  "Jwt": {
-    "Key": "...",
-    "ExpiryMinutes": "60"
-  }
-}
-```
-
----
-
-## Accès par défaut
-
-| Rôle | Email | Mot de passe |
-|------|-------|--------------|
-| Administrateur | admin@kechmara.com | Admin@123456 |
+| Boutique et filtres | Fiche produit |
+| :---: | :---: |
+| <img src="docs/screenshots/boutique.jpg" alt="Catalogue avec filtres" width="100%"> | <img src="docs/screenshots/fiche-produit.jpg" alt="Fiche d’un produit" width="100%"> |
+| **Connexion** | **Admin : produits** |
+| <img src="docs/screenshots/connexion.jpg" alt="Page de connexion" width="100%"> | <img src="docs/screenshots/admin-produits.jpg" alt="Gestion des produits" width="100%"> |
+| **Admin : stock** | **Admin : codes promo** |
+| <img src="docs/screenshots/admin-stock.jpg" alt="Gestion du stock" width="100%"> | <img src="docs/screenshots/admin-coupons.jpg" alt="Gestion des coupons" width="100%"> |
 
 ---
 
@@ -117,86 +60,167 @@ STRIPE_SECRET_KEY=sk_test_...
 
 ### Boutique
 
-- Méga-menu animé avec navigation par genre et sous-catégories
-- Filtres produits : catégorie, prix, genre, matière, disponibilité, marque
-- Recherche plein texte
-- Fiche produit avec galerie, sélection de variantes et avis clients
-- Liste de souhaits
-- Panier persistant — invité (localStorage) et connecté (serveur)
-- Application de codes promo
-- Commande invité sans compte
-- Historique des commandes et numéro de suivi
-- Mode sombre / clair
-- Design responsive
+- Méga-menu animé par genre et sous-catégories.
+- Filtres : catégorie, genre, prix, matière, disponibilité ; tri et recherche plein texte.
+- Fiche produit avec galerie, variantes, notes et avis clients.
+- Liste de souhaits.
+- Panier persistant pour les invités (`localStorage`) et les clients connectés (serveur).
+- Codes promo (par exemple `WELCOME30`).
+- Commande sans compte, historique des commandes et suivi par numéro.
+- Thème sombre ou clair et design responsive.
 
 ### Administration
 
-- Dashboard : chiffre d'affaires sur 12 mois, top produits, commandes récentes, alertes stock
-- Gestion des produits avec upload d'images
-- Gestion des catégories
-- Gestion des commandes : statut, paiement, numéro de suivi
-- Gestion des utilisateurs et des rôles
-- Gestion des codes promo
-- Mise à jour du stock
+- Tableau de bord : chiffre d’affaires sur 12 mois, meilleures ventes, commandes récentes, alertes de stock.
+- Produits : création, modification, import en lot et envoi d’images.
+- Catégories, commandes (statut, paiement, numéro de suivi), utilisateurs et rôles.
+- Stock modifiable directement dans le tableau, avec seuil d’alerte.
+- Codes promo : remise, nombre d’utilisations, date d’expiration, activation.
 
 ---
 
-## Structure du projet
+## Stack technique
 
+| Couche | Outils |
+| --- | --- |
+| Backend | ASP.NET Core 8, Entity Framework Core 8 (Npgsql), JWT, BCrypt, FluentValidation, AutoMapper, Serilog, Swagger, Stripe.net, health checks |
+| Base de données | PostgreSQL 16 |
+| Frontend | React 18, TypeScript 5, Vite 5, Zustand, TanStack Query 5, Axios, Framer Motion, Tailwind CSS 3 |
+| Infrastructure | Docker, Docker Compose, Nginx, images publiées sur Docker Hub, frontend sur Vercel |
+
+---
+
+## Installation
+
+### Avec Docker (recommandé)
+
+**Prérequis :** Docker Desktop.
+
+```bash
+git clone https://github.com/JENNAH-IMAD/kechmara.git
+cd kechmara
+cp .env.example .env
+docker compose up --build -d
 ```
-kechmara/
-├── docker-compose.yml
-├── .env
-├── backend/
-│   ├── Dockerfile
-│   ├── Controllers/
-│   ├── Data/              # DbContext + migrations
-│   ├── DTOs/
-│   ├── Entities/
-│   ├── Services/
-│   ├── Helpers/
-│   └── Middleware/
-└── frontend/
-    ├── Dockerfile
-    ├── nginx.conf
-    └── src/
-        ├── components/
-        ├── pages/
-        ├── store/         # Zustand
-        ├── services/      # Axios
-        ├── hooks/         # TanStack Query
-        └── types/
+
+Au premier démarrage, la base est créée et les données de démonstration sont insérées.
+
+| Service | URL |
+| --- | --- |
+| Boutique | http://localhost:3000 |
+| API et Swagger | http://localhost:5050/swagger |
+| PostgreSQL | localhost:5432 |
+
+Commandes utiles :
+
+```bash
+docker compose logs -f      # suivre les journaux
+docker compose down         # arrêter en conservant les données
+docker compose down -v      # arrêter et supprimer la base
 ```
+
+### Sans Docker
+
+**Prérequis :** .NET 8 SDK, Node.js 18 ou plus récent, PostgreSQL 14 ou plus récent.
+
+1. Renseignez la connexion PostgreSQL dans `backend/appsettings.Development.json`.
+2. Lancez l’API. La base `kechmara_db` et les données de démonstration sont créées au démarrage, sans migration à appliquer.
+
+   ```bash
+   cd backend
+   dotnet run
+   ```
+
+   L’API écoute sur **http://localhost:5050** (Swagger sur `/swagger`).
+
+3. Lancez le frontend dans un autre terminal :
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+   La boutique est disponible sur **http://localhost:5173**. L’URL de l’API se règle avec `VITE_API_URL` (par défaut `http://localhost:5050/api`).
+
+### Compte de démonstration
+
+| Rôle | Email | Mot de passe |
+| --- | --- | --- |
+| Administrateur | `admin@kechmara.com` | `Admin@123456` |
+
+Changez ce mot de passe avant tout déploiement public.
+
+---
+
+## Configuration
+
+### Docker : fichier `.env`
+
+```env
+POSTGRES_PASSWORD=votre_mot_de_passe
+JWT_KEY=cle_secrete_d_au_moins_32_caracteres
+STRIPE_SECRET_KEY=sk_test_...
+```
+
+### Backend : `appsettings.Development.json`
+
+| Clé | Rôle |
+| --- | --- |
+| `ConnectionStrings:DefaultConnection` | Connexion PostgreSQL |
+| `Jwt:Key`, `Jwt:Issuer`, `Jwt:Audience`, `Jwt:ExpiryMinutes` | Signature et durée des jetons |
+| `Stripe:SecretKey` | Paiement Stripe (facultatif) |
+| `Cors:AllowedOrigins` | Origines autorisées (`http://localhost:5173`, `http://localhost:3000`) |
 
 ---
 
 ## API
 
-Swagger disponible sur `/swagger` après démarrage.
+La documentation complète est disponible sur `/swagger` une fois l’API lancée.
 
-| Méthode | Endpoint | Description |
-|---------|----------|-------------|
+| Méthode | Route | Rôle |
+| --- | --- | --- |
 | POST | `/api/auth/register` | Inscription |
 | POST | `/api/auth/login` | Connexion |
-| POST | `/api/auth/refresh` | Renouveler le token |
-| GET | `/api/products` | Liste produits (filtres + pagination) |
-| GET | `/api/products/{id}` | Détail produit |
+| POST | `/api/auth/refresh` | Renouvellement du jeton |
+| GET | `/api/products` | Catalogue avec filtres et pagination |
+| GET | `/api/products/{id}` | Détail d’un produit |
 | GET | `/api/categories` | Catégories |
-| GET | `/api/cart` | Panier utilisateur |
-| POST | `/api/cart/items` | Ajouter au panier |
-| POST | `/api/orders` | Passer une commande |
-| POST | `/api/orders/guest` | Commande invité |
-| GET | `/api/orders` | Historique commandes |
-| GET | `/api/admin/dashboard` | Tableau de bord admin |
+| GET / POST | `/api/cart`, `/api/cart/items` | Panier |
+| POST | `/api/orders` | Commande d’un client connecté |
+| POST | `/api/orders/guest` | Commande sans compte |
+| GET | `/api/orders` | Historique des commandes |
+| GET | `/api/admin/dashboard` | Statistiques du tableau de bord |
 
 ---
 
-## Commandes Docker utiles
+## Structure du projet
 
-```bash
-docker-compose up --build -d   # Premier lancement
-docker-compose up -d           # Relancer
-docker-compose logs -f         # Voir les logs
-docker-compose down            # Arrêter (conserve les données)
-docker-compose down -v         # Arrêter et supprimer la base de données
+```text
+kechmara/
+├── docker-compose.yml       # PostgreSQL + API + frontend
+├── .env.example
+├── backend/                 # API ASP.NET Core 8
+│   ├── Controllers/         # Auth, produits, catégories, panier, commandes, paiements, admin
+│   ├── Data/                # DbContext et données de démonstration
+│   ├── DTOs/  Entities/  Validators/
+│   ├── Services/  Repositories/
+│   ├── Helpers/  Middleware/
+│   └── Dockerfile
+├── frontend/                # React + TypeScript
+│   ├── src/
+│   │   ├── pages/           # Boutique et pages admin
+│   │   ├── components/
+│   │   ├── store/           # Zustand
+│   │   ├── services/        # Axios
+│   │   └── hooks/           # TanStack Query
+│   ├── nginx.conf
+│   └── Dockerfile
+└── docs/screenshots/        # Captures du README
 ```
+
+---
+
+## Auteur
+
+**Imad Jennah** · [GitHub](https://github.com/JENNAH-IMAD) · [LinkedIn](https://www.linkedin.com/in/imad-jennah/)
